@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenSidecar — A Windows desktop on iPad over USB</title>
+<meta name="description" content="Watch the OpenSidecar project story, read the USB research, and reproduce the Windows build, the macOS identity clone and the live session.">
+<meta property="og:title" content="OpenSidecar — A Windows desktop on iPad over USB">
+<meta property="og:description" content="A Windows desktop on the iPad's Sidecar display, with touch, keyboard and Pencil input back over the same cable.">
+<meta property="og:image" content="media/hero-desk.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+<symbol id="i-usb" viewBox="0 0 24 24">
+<path d="M12 19.4V5.4"/>
+<circle cx="12" cy="21" r="1.4" fill="var(--coral,#ff6c4b)" stroke="none"/>
+<path d="M12 13.8l-4.1-2.4V9"/>
+<circle cx="7.9" cy="7.6" r="1.4"/>
+<path d="M12 10.8l4.1-2.4V6.2"/>
+<rect x="14.7" y="3.4" width="2.8" height="2.8" rx=".7"/>
+</symbol>
+<symbol id="i-shield" viewBox="0 0 24 24">
+<path d="M12 2.9l7.1 2.7v5.1c0 4.6-2.9 7.9-7.1 9.5-4.2-1.6-7.1-4.9-7.1-9.5V5.6L12 2.9z" fill="currentColor" fill-opacity=".05"/>
+<path d="M8.7 11.7l2.3 2.3 4.4-4.7" stroke="var(--coral,#ff6c4b)"/>
+</symbol>
+<symbol id="i-video" viewBox="0 0 24 24">
+<rect x="2.8" y="4.1" width="18.4" height="12.7" rx="2.6" fill="currentColor" fill-opacity=".05"/>
+<path d="M9.4 20.2h5.2M12 16.8v3.4"/>
+<path d="M10.2 8.2l4.4 2.7-4.4 2.7V8.2z" fill="var(--coral,#ff6c4b)" stroke="none"/>
+</symbol>
+<symbol id="i-touch" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="2.1" fill="var(--coral,#ff6c4b)" stroke="none"/>
+<path d="M8.2 8.2a5.4 5.4 0 000 7.6M15.8 8.2a5.4 5.4 0 010 7.6"/>
+<path d="M5.3 5.3a9.5 9.5 0 000 13.4M18.7 5.3a9.5 9.5 0 010 13.4"/>
+</symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24">
+<rect x="2.6" y="6.5" width="18.8" height="11" rx="2.6" fill="currentColor" fill-opacity=".05"/>
+<path d="M6 10.1h.01M9.5 10.1h.01M13 10.1h.01M16.5 10.1h.01M6 13.1h.01M9.5 13.1h.01M13 13.1h.01M16.5 13.1h.01"/>
+<path d="M8.2 15.7h7.6" stroke="var(--coral,#ff6c4b)"/>
+</symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24">
+<path d="M15.9 3.2l4.9 4.9L9.4 19.5l-5.6 1.1 1.1-5.6L15.9 3.2z" fill="currentColor" fill-opacity=".05"/>
+<path d="M13.2 5.9l4.9 4.9"/>
+<path d="M3.8 20.6l1.1-5.6 4.5 4.5-5.6 1.1z" fill="var(--coral,#ff6c4b)" stroke="none"/>
+</symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24">
+<rect x="2.6" y="3.8" width="18.8" height="16.4" rx="3" fill="currentColor" fill-opacity=".05"/>
+<path d="M6.7 8.4l3.4 3.4-3.4 3.4"/>
+<path d="M12.3 15.2h5" stroke="var(--coral,#ff6c4b)"/>
+</symbol>
+<symbol id="i-code" viewBox="0 0 24 24">
+<path d="M8.4 7.4L3.8 12l4.6 4.6M15.6 7.4l4.6 4.6-4.6 4.6"/>
+<path d="M13.7 4.4l-3.4 15.2" stroke="var(--coral,#ff6c4b)"/>
+</symbol>
+<symbol id="i-flow" viewBox="0 0 24 24">
+<path d="M3.8 8.1h13.4M13.8 4.5l3.6 3.6-3.6 3.6"/>
+<path d="M20.2 15.9H6.8M10.2 12.3l-3.4 3.6 3.4 3.6" stroke="var(--coral,#ff6c4b)"/>
+</symbol>
+<symbol id="i-tablet" viewBox="0 0 24 24">
+<rect x="4.4" y="2.7" width="15.2" height="18.6" rx="2.8" fill="currentColor" fill-opacity=".05"/>
+<path d="M10.1 18.3h3.8"/>
+<rect x="8.2" y="6.2" width="7.6" height="7" rx="1.2" fill="var(--coral,#ff6c4b)" fill-opacity=".16" stroke="var(--coral,#ff6c4b)"/>
+</symbol>
+<symbol id="i-monitor-check" viewBox="0 0 24 24">
+<rect x="2.8" y="3.8" width="18.4" height="13" rx="2.6" fill="currentColor" fill-opacity=".05"/>
+<path d="M9.4 20.2h5.2M12 16.8v3.4"/>
+<path d="M8.6 10.1l2.2 2.2 4.5-4.7" stroke="var(--coral,#ff6c4b)"/>
+</symbol>
+<symbol id="i-archive" viewBox="0 0 24 24">
+<rect x="2.6" y="3.6" width="18.8" height="4.6" rx="1.4" fill="currentColor" fill-opacity=".05"/>
+<path d="M4.2 8.2v10a2.2 2.2 0 002.2 2.2h11.2a2.2 2.2 0 002.2-2.2v-10"/>
+<path d="M10 12.4h4" stroke="var(--coral,#ff6c4b)"/>
+</symbol>
+<symbol id="i-download" viewBox="0 0 24 24">
+<path d="M12 3.4v10.6M7.7 9.8l4.3 4.3 4.3-4.3" stroke="var(--coral,#ff6c4b)"/>
+<path d="M4.2 16.1v1.7a2.4 2.4 0 002.4 2.4h10.8a2.4 2.4 0 002.4-2.4v-1.7"/>
+</symbol>
+<symbol id="i-doc" viewBox="0 0 24 24">
+<path d="M6.4 2.8h7l5.2 5.2v13.2H6.4z" fill="currentColor" fill-opacity=".05"/>
+<path d="M13.4 2.8v5.2h5.2"/>
+<path d="M9.6 13h4.8" stroke="var(--coral,#ff6c4b)"/>
+<path d="M9.6 16.2h4.8"/>
+</symbol>
+<symbol id="i-mail" viewBox="0 0 24 24">
+<rect x="2.8" y="5" width="18.4" height="14" rx="2.8" fill="currentColor" fill-opacity=".05"/>
+<path d="M3.4 7.1l8.6 6 8.6-6" stroke="var(--coral,#ff6c4b)"/>
+</symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="#top" class="brand"><img src="assets/brand.svg" alt="OpenSidecar"></a>
+<nav><a href="#film">Film</a><a href="#scenes">Scenes</a><a href="#research">Research</a><a href="#features">Features</a><a href="reproduce.html">Reproduce</a><a href="#faq">FAQ</a><a class="pill" href="#downloads">Downloads <span>↓</span></a></nav>
+</div></header>
+<main id="top">
+<section class="wrap hero" id="film">
+<div class="intro"><div class="eyebrow"><i></i> Interoperability research</div>
+<h1>Windows on iPad.<br><em>Over USB.</em></h1>
+<p>We sent a Windows desktop to the iPad’s built-in Sidecar display and brought touch, keyboard and Pencil input back over the same cable.</p>
+<div class="actions"><button id="watch" class="pill"><span class="triangle"></span>Watch the film</button><a class="textlink iconlink" data-event="paper" href="assets/OpenSidecar-Research.pdf"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Research PDF ↗</a></div>
+</div>
+<div class="media">
+<div class="player" id="player">
+<video id="video" controls playsinline preload="none" poster="assets/poster.jpg" aria-label="OpenSidecar project story, with on-screen captions" src="assets/journey.mp4"></video>
+<button id="play" aria-label="Play OpenSidecar project film"><span class="triangle"></span></button>
+</div>
+<div class="caption"><strong>The OpenSidecar journey</strong><span>Animated film &nbsp; / &nbsp; 05:24</span></div>
+</div>
+</section>
+<div class="wrap chapters"><span class="label">Jump to</span>
+<button data-time="22"><b>00:22</b> The idea</button>
+<button data-time="100"><b>01:40</b> USB networking</button>
+<button data-time="221"><b>03:41</b> Media setup</button>
+<button data-time="254"><b>04:14</b> First frames</button>
+<button data-time="269"><b>04:29</b> Input</button>
+</div>
+<section class="wrap content scenes" id="scenes">
+<div class="eyebrow"><i></i> Field notes</div><h2>The setup, in use.</h2>
+<p class="lead">One cable carries the desktop down to the iPad and touch, keyboard and Pencil back to Windows. These renders sketch the daily shape of that idea: a second screen that travels, and the same session waiting wherever you open the lid.</p>
+<div class="gallery">
+<figure>
+<img src="media/hero-desk-900.jpg" srcset="media/hero-desk-900.jpg 900w, media/hero-desk.jpg 1600w" sizes="(max-width:650px) 100vw, 66vw" width="1600" height="900" loading="lazy" decoding="async" alt="A Windows laptop and an iPad on a warm desk, both showing the same OpenSidecar desktop app, joined by a braided USB cable.">
+<figcaption>One cable, two displays</figcaption>
+</figure>
+<figure>
+<img src="media/pencil-900.jpg" srcset="media/pencil-900.jpg 900w, media/pencil.jpg 1600w" sizes="(max-width:650px) 100vw, 33vw" width="1600" height="1200" loading="lazy" decoding="async" alt="A hand drawing with an Apple Pencil on an iPad that shows a design app running on the Windows desktop.">
+<figcaption>Pencil and touch, back in Windows</figcaption>
+</figure>
+<figure>
+<img src="media/cafe-900.jpg" srcset="media/cafe-900.jpg 900w, media/cafe.jpg 1600w" sizes="(max-width:650px) 100vw, 33vw" width="1600" height="1067" loading="lazy" decoding="async" alt="A laptop and an iPad on a marble cafe table, both showing the OpenSidecar desktop app, linked by a USB cable.">
+<figcaption>The same desktop, anywhere</figcaption>
+</figure>
+</div>
+<p class="fineprint">Concept renders illustrating the setup. The film and the research report document the actual session.</p>
+</section>
+<section class="tint" id="research"><div class="wrap content">
+<div class="eyebrow"><i></i> Inside the experiment</div><h2>One cable, three conversations.</h2>
+<figure class="widefigure"><img src="assets/flows-usb.svg" alt="Windows and iPadOS exchange session control, video and input through one USB NCM4 link"><figcaption>Figure 1. Three flows share one USB link. Arrows show the main payload direction.</figcaption></figure>
+<div class="flows">
+<article><div class="symbol"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></div><h3>Session control</h3><p>Windows and iPadOS discover each other on a USB network. The iPad must approve the display session before video can start.</p></article>
+<article><div class="symbol"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg></div><h3>Desktop video</h3><p>Windows encodes frames as H.264. The iPad receives protected video packets and shows the desktop without an extra iPad app.</p></article>
+<article><div class="symbol"><svg class="icon" aria-hidden="true"><use href="#i-touch"/></svg></div><h3>Input from iPad</h3><p>A separate connection carries keyboard, trackpad, touch and Apple Pencil reports back to Windows.</p></article>
+</div>
+<figure class="widefigure">
+<img src="media/dual-monitors-900.jpg" srcset="media/dual-monitors-900.jpg 900w, media/dual-monitors.jpg 1600w" sizes="(max-width:980px) 100vw, 1240px" width="1600" height="900" loading="lazy" decoding="async" alt="A desktop monitor and an iPad on a light wooden desk, both showing the same Windows document, joined by a USB cable.">
+<figcaption>Concept render — display, input and session control over one USB-C cable.</figcaption>
+</figure>
+<figure class="widefigure">
+<img src="assets/pipelines.svg" alt="Video pipeline from desktop capture to the iPad display, and the independent input pipeline back to Windows">
+<figcaption>Figure 2. Two pipelines, one cable: video travels to the iPad, input reports come back. Either direction can stop while the other continues.</figcaption>
+</figure>
+<a class="textlink iconlink" data-event="paper" href="assets/OpenSidecar-Research.pdf"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Read the illustrated research report ↗</a>
+</div></section>
+<section class="features" id="features"><div class="wrap content">
+<div class="eyebrow"><i></i> Capabilities</div><h2>What the session carries.</h2>
+<p class="lead">Every capability below is part of the published path — from discovery and approval to the files you can verify. Each is covered by the report, the local checks or the source archive.</p>
+<div class="feature-grid">
+<article class="feature"><span class="fi"><svg class="icon" aria-hidden="true"><use href="#i-usb"/></svg></span><h3>USB networking</h3><p>Discovery starts on the wired USB network between both devices.</p></article>
+<article class="feature"><span class="fi"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Session approval</h3><p>The iPad approves the display session before any frames arrive.</p></article>
+<article class="feature"><span class="fi"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg></span><h3>H.264 desktop video</h3><p>Windows encodes the desktop; the iPad decodes it without an extra app.</p></article>
+<article class="feature"><span class="fi"><svg class="icon" aria-hidden="true"><use href="#i-touch"/></svg></span><h3>Touch input</h3><p>Taps and drags travel back to Windows as touch input events.</p></article>
+<article class="feature"><span class="fi"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg></span><h3>Keyboard &amp; trackpad</h3><p>Key and pointer reports ride a second connection back to the desktop.</p></article>
+<article class="feature"><span class="fi"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></span><h3>Apple Pencil</h3><p>Pencil reports join the same input path to Windows.</p></article>
+<article class="feature"><span class="fi"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span><h3>Offline checks</h3><p>45 local checks and a synthetic encode/decode run without iPad, Mac or compiler.</p></article>
+<article class="feature"><span class="fi"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span><h3>Published source</h3><p>The runner, capture tools, guide and report ship in one source archive.</p></article>
+</div>
+</div></section>
+<section class="wrap content split" id="reproduce">
+<div><div class="eyebrow"><i></i> Reproduction</div><h2>Three levels, one source tree.</h2>
+<p>Run the packaged local checks in minutes, build the same code from source, or repeat the live session on hardware you own. Every command, expected output and log field is published.</p>
+<p>The live level needs one personal step: a one-time <strong>identity clone</strong> from the Mac that already trusts your iPad. The guide covers macOS and Windows side by side.</p>
+<a class="textlink" href="reproduce.html">Open the full reproduction guide ↗</a></div>
+<figure class="widefigure">
+<img src="media/workstation-900.jpg" srcset="media/workstation-900.jpg 900w, media/workstation.jpg 1600w" sizes="(max-width:980px) 100vw, 560px" width="1600" height="1200" loading="lazy" decoding="async" alt="A Windows tower, monitor and iPad on a desk, all showing the OpenSidecar development environment, with a keyboard and notebook in front.">
+<figcaption>Concept render — the Windows workstation with the iPad as a second display.</figcaption>
+</figure>
+<div class="levels">
+<div><b>01</b><svg class="icon level-icon" aria-hidden="true"><use href="#i-terminal"/></svg><h3>Offline kit</h3><p>45 local checks plus a synthetic H.264 encode and decode. No compiler, iPad or Mac.</p><span class="tagrow">Windows 11 x64 · PowerShell 7</span></div>
+<div><b>02</b><svg class="icon level-icon" aria-hidden="true"><use href="#i-code"/></svg><h3>Source build</h3><p>The probes, UI, runner and driver projects, compiled from the published source.</p><span class="tagrow">Visual Studio 2026 · SDK · WDK · Python</span></div>
+<div class="hot"><b>03</b><svg class="icon level-icon" aria-hidden="true"><use href="#i-tablet"/></svg><h3>Live session</h3><p>Transport, authentication, admission, video and input on a real iPad over USB.</p><span class="tagrow">Your Mac + iPad · existing Sidecar trust</span></div>
+</div>
+</section>
+<section class="wrap content split" id="downloads"><div><div class="eyebrow"><i></i> Downloads</div><h2>Start with the tests.</h2>
+<p>The prebuilt Windows kit runs <strong>45 local checks</strong> and a synthetic H.264 encode/decode. It is unsigned and it cannot start a live iPad display.</p>
+<p>The source archive contains the complete tree: the live runner, the macOS capture tools, the full reproduction guide and this report. Start at <a class="textlink" href="reproduce.html">the reproduction guide</a>.</p></div>
+<div class="downloads"><a download href="assets/Windows-x64.zip" data-event="windows_zip"><span class="dl"><svg class="icon dl-ico" aria-hidden="true"><use href="#i-monitor-check"/></svg><span>Windows test kit<small>ZIP · 5.0 MB · No compiler required</small></span></span><svg class="icon dl-arrow" aria-hidden="true"><use href="#i-download"/></svg></a>
+<a download href="assets/OpenSidecar-Source.zip" data-event="source_zip"><span class="dl"><svg class="icon dl-ico" aria-hidden="true"><use href="#i-archive"/></svg><span>Source archive<small>ZIP · 5.1 MB · macOS clone + live path</small></span></span><svg class="icon dl-arrow" aria-hidden="true"><use href="#i-download"/></svg></a>
+<a class="textlink iconlink" href="assets/SHA256SUMS.txt"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>SHA-256 checksums ↗</a></div></section>
+<section class="wrap content split faq" id="faq"><h2>Questions</h2><div>
+<details open><summary>Do I need a Mac?</summary><p>The local checks do not. A live session does, but only once: the iPad accepts Sidecar only from a host identity it already trusts, so the published path exports that identity from your own Mac and imports it on Windows. The guide walks through the macOS step and the Windows import. Owning a Mac that has never used Sidecar with that iPad is not enough.</p></details>
+<details><summary>Is this footage of a live session?</summary><p>The film illustrates the research process. The report separates observations from the reference hardware from the results you can reproduce locally, and the log fields that prove each live gate.</p></details>
+<details><summary>Can I install the drivers?</summary><p>A supported diagnostic-driver bind and restore path is published for a Windows test machine. The driver is test-signed and changes the iPad's USB configuration, so use a disposable machine. The prebuilt kit ships no installable driver package.</p></details>
+<details><summary>Can I contribute?</summary><p>The source archive includes contribution instructions, licensing details and a security policy. Use only equipment and accounts you are authorized to test. Never share credentials, captures or private keys.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><img src="assets/icon-white.svg" alt="" width="50" height="36"><div class="footmeta"><p>Independent research project. OpenSidecar is unaffiliated with Apple.</p>
+<div class="footerlinks"><nav class="social" aria-label="OpenSidecar links">
+<a href="mailto:opensidecar98@gmail.com" title="opensidecar98@gmail.com" aria-label="Email opensidecar98@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+</nav></div></div><button id="privacy">Privacy</button></div></footer>
+<dialog id="panel" aria-labelledby="privacy-title"><button class="close" aria-label="Close">×</button><h2 id="privacy-title">Privacy</h2>
+<p>The video and downloads come from this site. The host may process ordinary request logs. The site does not ask for device identifiers or pairing records.</p>
+<p id="state">Optional analytics are off.</p><div class="actions" id="choices" hidden><button class="pill" id="yes">Allow analytics</button><button class="pill" id="no">Use without analytics</button></div></dialog>
+</body></html>

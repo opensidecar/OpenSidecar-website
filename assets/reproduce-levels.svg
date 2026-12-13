@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 310" role="img" aria-labelledby="t d">
+<title id="t">Three reproduction levels</title><desc id="d">The offline kit, the source build and the live session, with what each proves and what it needs.</desc>
+<rect width="1000" height="310" fill="#ffffff"/>
+<defs><marker id="l1" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 6 L 0 11 z" fill="#ff6c4b"/></marker></defs>
+<text x="30" y="34" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#084653">Three levels, one source tree</text>
+<rect x="20" y="54" width="300" height="196" rx="16" fill="#ffffff" stroke="#dce7e7" stroke-width="1"/>
+<text x="42" y="86" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="800" fill="#ff6c4b">01</text>
+<text x="42" y="116" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#084653">Offline kit</text>
+<foreignObject x="42" y="128" width="256" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="font:13px Segoe UI,sans-serif;color:#436268;line-height:1.45">Local protocol and codec behavior.</div></foreignObject>
+<text x="42" y="204" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#6b878b">NEEDS</text>
+<foreignObject x="42" y="210" width="256" height="30"><div xmlns="http://www.w3.org/1999/xhtml" style="font:12px Segoe UI,sans-serif;color:#4b686e">Windows 11 x64 + PowerShell 7</div></foreignObject>
+<text x="42" y="240" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#084653">→ 45 local checks</text>
+<line x1="324" y1="152" x2="346" y2="152" stroke="#ff6c4b" stroke-width="3" marker-end="url(#l1)"/>
+<rect x="350" y="54" width="300" height="196" rx="16" fill="#ffffff" stroke="#dce7e7" stroke-width="1"/>
+<text x="372" y="86" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="800" fill="#ff6c4b">02</text>
+<text x="372" y="116" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#084653">Source build</text>
+<foreignObject x="372" y="128" width="256" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="font:13px Segoe UI,sans-serif;color:#436268;line-height:1.45">The same checks from source, plus runner and drivers.</div></foreignObject>
+<text x="372" y="204" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#6b878b">NEEDS</text>
+<foreignObject x="372" y="210" width="256" height="30"><div xmlns="http://www.w3.org/1999/xhtml" style="font:12px Segoe UI,sans-serif;color:#4b686e">Visual Studio 2026 · SDK · WDK · Python</div></foreignObject>
+<text x="372" y="240" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#084653">→ Bootstrap complete</text>
+<line x1="654" y1="152" x2="676" y2="152" stroke="#ff6c4b" stroke-width="3" marker-end="url(#l1)"/>
+<rect x="680" y="54" width="300" height="196" rx="16" fill="#fff8f5" stroke="#ff6c4b" stroke-width="2"/>
+<text x="702" y="86" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="800" fill="#ff6c4b">03</text>
+<text x="702" y="116" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#084653">Live session</text>
+<foreignObject x="702" y="128" width="256" height="60"><div xmlns="http://www.w3.org/1999/xhtml" style="font:13px Segoe UI,sans-serif;color:#436268;line-height:1.45">Transport, authentication, admission, video, input.</div></foreignObject>
+<text x="702" y="204" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="700" fill="#6b878b">NEEDS</text>
+<foreignObject x="702" y="210" width="256" height="30"><div xmlns="http://www.w3.org/1999/xhtml" style="font:12px Segoe UI,sans-serif;color:#4b686e">Your own Mac + iPad, existing trust</div></foreignObject>
+<text x="702" y="240" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700" fill="#b8452a">→ Gate fields + visible desktop</text>
+<text x="30" y="288" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b878b">A passing build is not a picture: only the live gates prove that an iPad accepted a session.</text>
+</svg>

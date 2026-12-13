@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 860" role="img" aria-labelledby="t d">
+<title id="t">The session, step by step</title><desc id="d">A message sequence between Windows and iPadOS over USB NCM4, from SET_MODE to video and input, grouped by evidence gate.</desc>
+<rect width="1000" height="860" fill="#ffffff"/>
+<defs>
+<marker id="s1" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 6 L 0 11 z" fill="#084653"/></marker>
+<marker id="s2" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 6 L 0 11 z" fill="#084653"/></marker>
+</defs>
+<rect x="30" y="18" width="290" height="50" rx="12" fill="#084653"/>
+<rect x="355" y="18" width="290" height="50" rx="12" fill="#126273"/>
+<rect x="680" y="18" width="290" height="50" rx="12" fill="#084653"/>
+<text x="175" y="49" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" fill="#fff">Windows</text>
+<text x="500" y="49" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" fill="#fff">USB · NCM4</text>
+<text x="825" y="49" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" fill="#fff">iPadOS</text>
+<rect x="355" y="80" width="290" height="720" rx="16" fill="#faf5ee"/>
+<line x1="175" y1="80" x2="175" y2="800" stroke="#d5e4e5" stroke-width="2" stroke-dasharray="6 7"/>
+<line x1="825" y1="80" x2="825" y2="800" stroke="#d5e4e5" stroke-width="2" stroke-dasharray="6 7"/>
+<text x="120" y="134" text-anchor="end" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="800" fill="#084653">1</text>
+<line x1="190" y1="130" x2="810" y2="130" stroke="#084653" stroke-width="3" stroke-linecap="round" marker-end="url(#s2)"/>
+<text x="500" y="121" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#084653">SET_MODE → configuration 5</text>
+<text x="120" y="188" text-anchor="end" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="800" fill="#084653">2</text>
+<line x1="190" y1="184" x2="810" y2="184" stroke="#084653" stroke-width="3" stroke-linecap="round" marker-start="url(#s1)"/>
+<text x="500" y="175" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#084653">NCM4 up · IPv6 ND · mDNS</text>
+<text x="120" y="242" text-anchor="end" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="800" fill="#084653">3</text>
+<line x1="190" y1="238" x2="810" y2="238" stroke="#084653" stroke-width="3" stroke-linecap="round" marker-end="url(#s2)"/>
+<text x="500" y="229" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#084653">Lockdown / RemoteXPC on MI_01</text>
+<text x="120" y="296" text-anchor="end" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="800" fill="#084653">4</text>
+<line x1="190" y1="292" x2="810" y2="292" stroke="#084653" stroke-width="3" stroke-linecap="round" marker-start="url(#s1)" marker-end="url(#s2)"/>
+<text x="500" y="283" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#084653">Companion Pair-Verify · M1–M4</text>
+<text x="120" y="350" text-anchor="end" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="800" fill="#084653">5</text>
+<line x1="190" y1="346" x2="810" y2="346" stroke="#084653" stroke-width="3" stroke-linecap="round" marker-start="url(#s1)" marker-end="url(#s2)"/>
+<text x="500" y="337" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#084653">RDLink Pair-Verify · M1–M4</text>
+<text x="120" y="404" text-anchor="end" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="800" fill="#126273">6</text>
+<line x1="190" y1="400" x2="810" y2="400" stroke="#126273" stroke-width="3" stroke-linecap="round" marker-end="url(#s2)"/>
+<text x="500" y="391" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#084653">Relay open + Display request</text>
+<text x="120" y="458" text-anchor="end" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="800" fill="#126273">7</text>
+<line x1="190" y1="454" x2="810" y2="454" stroke="#126273" stroke-width="3" stroke-linecap="round" marker-start="url(#s1)"/>
+<text x="500" y="445" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#084653">Display accept · type-2</text>
+<text x="120" y="512" text-anchor="end" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="800" fill="#126273">8</text>
+<line x1="190" y1="508" x2="810" y2="508" stroke="#126273" stroke-width="3" stroke-linecap="round" marker-end="url(#s2)"/>
+<text x="500" y="499" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#084653">Dinit + AVC offer</text>
+<text x="120" y="566" text-anchor="end" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="800" fill="#126273">9</text>
+<line x1="190" y1="562" x2="810" y2="562" stroke="#126273" stroke-width="3" stroke-linecap="round" marker-start="url(#s1)"/>
+<text x="500" y="553" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#084653">AVC answer</text>
+<text x="120" y="620" text-anchor="end" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="800" fill="#ff6c4b">10</text>
+<line x1="190" y1="616" x2="810" y2="616" stroke="#ff6c4b" stroke-width="3" stroke-linecap="round" marker-end="url(#s2)"/>
+<text x="500" y="607" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#084653">vdisp · display ready</text>
+<text x="120" y="674" text-anchor="end" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="800" fill="#ff6c4b">11</text>
+<line x1="190" y1="670" x2="810" y2="670" stroke="#ff6c4b" stroke-width="3" stroke-linecap="round" marker-end="url(#s2)"/>
+<text x="500" y="661" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#084653">SRTP H.264 · continuous</text>
+<text x="120" y="728" text-anchor="end" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="800" fill="#f08434">12</text>
+<line x1="190" y1="724" x2="810" y2="724" stroke="#f08434" stroke-width="3" stroke-linecap="round" marker-start="url(#s1)"/>
+<text x="500" y="715" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#084653">HIDRelay input · 5 s keepalive</text>
+<rect x="30" y="826" width="12" height="12" rx="3" fill="#084653"/>
+<text x="49" y="836" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#436268">Transport &amp; authentication</text>
+<rect x="264.20000000000005" y="826" width="12" height="12" rx="3" fill="#126273"/>
+<text x="283.20000000000005" y="836" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#436268">Admission &amp; negotiation</text>
+<rect x="476.80000000000007" y="826" width="12" height="12" rx="3" fill="#ff6c4b"/>
+<text x="495.80000000000007" y="836" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#436268">Video</text>
+<rect x="559.8000000000001" y="826" width="12" height="12" rx="3" fill="#f08434"/>
+<text x="578.8000000000001" y="836" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#436268">Input</text>
+<text x="30" y="812" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#6b878b">Left to right: discovery, authentication, admission, negotiation, then media and input.</text>
+
+</svg>

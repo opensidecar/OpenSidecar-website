@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img" aria-labelledby="flowsTitle flowsDesc">
+<title id="flowsTitle">Three flows share one USB link</title>
+<desc id="flowsDesc">Windows and iPadOS exchange session control over RDLink, video over SRTP, and input reports over HIDRelay, all through USB NCM4.</desc>
+<defs>
+<marker id="arrow-0" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 6 L 0 11 z" fill="#084653"/>
+    </marker>
+<marker id="arrow-1" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 6 L 0 11 z" fill="#ff6c4b"/>
+    </marker>
+<marker id="arrow-2" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 6 L 0 11 z" fill="#f08434"/>
+    </marker>
+</defs>
+<rect width="1200" height="540" fill="#ffffff"/>
+<rect x="30" y="16" width="340" height="54" rx="12" fill="#084653"/>
+<rect x="430" y="16" width="340" height="54" rx="12" fill="#126273"/>
+<rect x="830" y="16" width="340" height="54" rx="12" fill="#084653"/>
+<text x="200" y="50" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">Windows</text>
+<text x="600" y="50" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">USB · NCM4</text>
+<text x="1000" y="50" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff">iPadOS</text>
+<rect x="30" y="104" width="340" height="120" rx="14" fill="#e8f1f2"/>
+<rect x="830" y="104" width="340" height="120" rx="14" fill="#e8f1f2"/>
+<text x="200" y="154" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#084653">Session control</text>
+<text x="200" y="186" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#4b686e">Discovery and negotiation</text>
+<text x="1000" y="154" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#084653">Sidecar services</text>
+<text x="1000" y="186" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#4b686e">Admission and AVC answer</text>
+<text x="600" y="138" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="700" fill="#084653">Control</text>
+<line x1="392" y1="162" x2="808" y2="162" stroke="#084653" stroke-width="4" stroke-linecap="round" marker-start="url(#arrow-0)" marker-end="url(#arrow-0)"/>
+<text x="600" y="198" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#4b686e">RDLink over TCP</text>
+<rect x="30" y="244" width="340" height="120" rx="14" fill="#fff0ea"/>
+<rect x="830" y="244" width="340" height="120" rx="14" fill="#fff0ea"/>
+<text x="200" y="294" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#b8452a">Desktop frames</text>
+<text x="200" y="326" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#4b686e">Capture and H.264 encoding</text>
+<text x="1000" y="294" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#b8452a">Native display</text>
+<text x="1000" y="326" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#4b686e">Decode and present</text>
+<text x="600" y="278" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="700" fill="#b8452a">Video</text>
+<line x1="392" y1="302" x2="808" y2="302" stroke="#ff6c4b" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow-1)"/>
+<text x="600" y="338" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#4b686e">SRTP over UDP · H.264</text>
+<rect x="30" y="384" width="340" height="120" rx="14" fill="#fdf2e7"/>
+<rect x="830" y="384" width="340" height="120" rx="14" fill="#fdf2e7"/>
+<text x="200" y="434" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#9a571f">Windows input</text>
+<text x="200" y="466" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#4b686e">Translate HID reports</text>
+<text x="1000" y="434" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700" fill="#9a571f">Input devices</text>
+<text x="1000" y="466" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#4b686e">Keyboard, touch, pen, trackpad</text>
+<text x="600" y="418" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="700" fill="#9a571f">Input reports</text>
+<line x1="392" y1="442" x2="808" y2="442" stroke="#f08434" stroke-width="4" stroke-linecap="round" marker-start="url(#arrow-2)"/>
+<text x="600" y="478" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#4b686e">HIDRelay over TCP</text>
+</svg>

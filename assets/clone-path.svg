@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 352" role="img" aria-labelledby="t d">
+<title id="t">The identity clone path</title><desc id="d">From the Rapport identity on your Mac, through a transfer bundle and a DPAPI import, to the runner and the iPad admitting the display.</desc>
+<rect width="1000" height="352" fill="#ffffff"/>
+<defs><marker id="c1" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 6 L 0 11 z" fill="#ff6c4b"/></marker></defs>
+<text x="30" y="38" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#084653">The one-time identity clone · from your Mac to the iPad</text>
+<rect x="20" y="66" width="168" height="132" rx="14" fill="#faf5ee"/>
+<circle cx="44" cy="90" r="12" fill="#084653"/>
+<text x="44" y="94.5" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="800" fill="#fff">01</text>
+<text x="36" y="126" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#084653">Your Mac</text>
+<text x="36" y="150" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b686e">Rapport identity</text>
+<text x="36" y="170" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b686e">Ed25519 seed + key</text>
+<line x1="192" y1="132" x2="214" y2="132" stroke="#ff6c4b" stroke-width="3" marker-end="url(#c1)"/>
+<rect x="220" y="66" width="168" height="132" rx="14" fill="#fff0ea"/>
+<circle cx="244" cy="90" r="12" fill="#b8452a"/>
+<text x="244" y="94.5" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="800" fill="#fff">02</text>
+<text x="236" y="126" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#b8452a">Transfer bundle</text>
+<text x="236" y="150" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b686e">zip + SHA256SUMS</text>
+<text x="236" y="170" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b686e">channel you control</text>
+<line x1="392" y1="132" x2="414" y2="132" stroke="#ff6c4b" stroke-width="3" marker-end="url(#c1)"/>
+<rect x="420" y="66" width="168" height="132" rx="14" fill="#e8f1f2"/>
+<circle cx="444" cy="90" r="12" fill="#084653"/>
+<text x="444" y="94.5" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="800" fill="#fff">03</text>
+<text x="436" y="126" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#084653">Windows import</text>
+<text x="436" y="150" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b686e">DPAPI</text>
+<text x="436" y="170" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b686e">user + machine</text>
+<line x1="592" y1="132" x2="614" y2="132" stroke="#ff6c4b" stroke-width="3" marker-end="url(#c1)"/>
+<rect x="620" y="66" width="168" height="132" rx="14" fill="#e8f1f2"/>
+<circle cx="644" cy="90" r="12" fill="#084653"/>
+<text x="644" y="94.5" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="800" fill="#fff">04</text>
+<text x="636" y="126" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#084653">Session runner</text>
+<text x="636" y="150" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b686e">reads the clone</text>
+<text x="636" y="170" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#4b686e">proves the trust</text>
+<line x1="792" y1="132" x2="814" y2="132" stroke="#ff6c4b" stroke-width="3" marker-end="url(#c1)"/>
+<rect x="820" y="66" width="168" height="132" rx="14" fill="#084653"/>
+<circle cx="844" cy="90" r="12" fill="#ff6c4b"/>
+<text x="844" y="94.5" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="800" fill="#fff">05</text>
+<text x="836" y="126" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="700" fill="#ffffff">iPad admits</text>
+<text x="836" y="150" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#cfe0e0">display session</text>
+<text x="836" y="170" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#cfe0e0">display starts here</text>
+<text x="204" y="218" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b878b">export once</text>
+<text x="404" y="218" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b878b">you move it</text>
+<text x="604" y="218" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b878b">never committed</text>
+<text x="804" y="218" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b878b">same identity</text>
+<rect x="20" y="246" width="960" height="86" rx="14" fill="#faf5ee"/>
+<text x="42" y="278" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700" fill="#084653">An identity export, not a Mac.</text>
+<text x="42" y="302" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#436268">The capture contains a private key. It is not a virtual machine, it cannot create a new trust relationship, and no Apple key is generated by the project.</text>
+</svg>

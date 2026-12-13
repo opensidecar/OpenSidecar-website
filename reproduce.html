@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reproduce OpenSidecar — Windows build, macOS clone, live session</title>
+<meta name="description" content="Every step to reproduce OpenSidecar on your own hardware: the Windows build, the one-time identity clone on macOS, the import, the driver and the live session gates.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="docpage">
+<svg class="sprite" aria-hidden="true" focusable="false">
+<symbol id="i-mail" viewBox="0 0 24 24">
+<rect x="2.8" y="5" width="18.4" height="14" rx="2.8" fill="currentColor" fill-opacity=".05"/>
+<path d="M3.4 7.1l8.6 6 8.6-6" stroke="var(--coral,#ff6c4b)"/>
+</symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="index.html" class="brand"><img src="assets/brand.svg" alt="OpenSidecar"></a>
+<nav><a href="index.html#film">Film</a><a href="index.html#research">Research</a><a href="reproduce.html" aria-current="page">Reproduce</a><a class="pill" href="index.html#downloads">Downloads <span>↓</span></a></nav>
+</div></header>
+
+<main>
+<section class="wrap dochead">
+  <div class="eyebrow"><i></i> Reproduction guide</div>
+  <h1>Run it on your<br><em>own hardware.</em></h1>
+  <p class="doclead">Three levels, one source tree. The offline kit runs in minutes on Windows. The source build repeats it from code. The live session adds the one step that is genuinely personal: a one-time identity clone from the Mac that already trusts your iPad.</p>
+  <div class="docmeta">
+    <span><b>15 min</b> offline kit</span>
+    <span><b>10–20 min</b> first source build</span>
+    <span><b>~10 min</b> Mac clone</span>
+    <span><b>Windows 11</b> + developer tools</span>
+  </div>
+  <div class="docactions">
+    <a class="pill" href="assets/OpenSidecar-Research.pdf">Read the illustrated report <span>↗</span></a>
+    <a class="textlink" href="https://github.com/opensidecar/OpenSidecar">Source repository ↗</a>
+    <a class="textlink" href="assets/OpenSidecar-Source.zip" download>Source archive ↓</a>
+  </div>
+</section>
+
+<section class="wrap docwrap">
+  <aside class="toc" aria-label="Contents">
+    <p class="toclabel">Contents</p>
+    <a href="#level">Choose a level</a>
+    <a href="#need">What you need</a>
+    <a href="#source">Get the source</a>
+    <a href="#offline">1 · Offline kit</a>
+    <a href="#windows">2 · Windows build</a>
+    <a href="#mac">3 · macOS identity clone</a>
+    <a href="#import">4 · Import on Windows</a>
+    <a href="#profile">5 · Display profile</a>
+    <a href="#driver">6 · USB driver</a>
+    <a href="#run">7 · Live session</a>
+    <a href="#gates">8 · Read the gates</a>
+    <a href="#trouble">Troubleshooting</a>
+    <a href="#cleanup">Clean up</a>
+  </aside>
+
+  <article class="docbody">
+    <figure class="docfigure">
+      <img src="assets/concept-setup.jpg" alt="Concept illustration: a laptop and an iPad on a desk, connected by a USB-C cable">
+      <figcaption>Concept illustration of the target setup — not a screenshot of a live session.</figcaption>
+    </figure>
+
+    <div class="callout">
+      <h3>Read this first</h3>
+      <p>Use only a Mac, an iPad and a Windows machine you own. The live path binds a test-signed kernel driver and changes the iPad's USB configuration, so a disposable Windows test machine is strongly recommended. The identity clone contains a private key: never post it, email it or put it in a shared folder.</p>
+    </div>
+
+    <h2 id="level">Choose a level</h2>
+    <div class="levels">
+      <div><b>01</b><h3>Offline kit</h3><p>45 local checks and a synthetic H.264 encode/decode, without Visual Studio. No iPad, Mac or driver.</p><span class="tagrow">Windows 11 x64 · PowerShell 7</span></div>
+      <div><b>02</b><h3>Source build</h3><p>The same checks compiled from source, plus the runner, the UI and the driver projects.</p><span class="tagrow">Visual Studio 2026 · SDK · WDK · Python</span></div>
+      <div class="hot"><b>03</b><h3>Live session</h3><p>USB transport, authentication, admission, video and input on a real iPad.</p><span class="tagrow">Your Mac + iPad · existing Sidecar trust</span></div>
+    </div>
+    <p class="note">A build that passes level 1 or 2 is not a working display. Only the live gates in <a href="#gates">step 8</a> prove that an iPad accepted a session.</p>
+
+    <h2 id="need">What you need</h2>
+    <div class="twocol">
+      <div>
+        <h3>Windows host</h3>
+        <ul>
+          <li>Windows 11 x64 and PowerShell 7.</li>
+          <li>Visual Studio 2026 with <em>Desktop development with C++</em>.</li>
+          <li>Windows SDK 10.0.28000 and WDK 10.1.28000.</li>
+          <li>Spectre-mitigated x64 runtime.</li>
+          <li>Python 3.10 or newer.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Mac and iPad</h3>
+        <ul>
+          <li>macOS 14 or newer, signed into iCloud.</li>
+          <li>The Mac has already used Sidecar with that iPad.</li>
+          <li>Terminal in <em>Full Disk Access</em>.</li>
+          <li>Python 3 on the Mac (<code>xcode-select --install</code>).</li>
+          <li>The iPad unlocked, with the USB-C cable you will use.</li>
+        </ul>
+      </div>
+    </div>
+    <p>The Windows build scripts find Visual Studio and the WDK themselves; <code>cl</code> and <code>msbuild</code> do not need to be on <code>PATH</code>. Close iTunes and the Apple Devices app before a live run: they can hold the USB device.</p>
+
+    <h2 id="source">Get the source</h2>
+    <pre class="cmd"><span># Windows</span>
+git clone https://github.com/opensidecar/OpenSidecar.git
+cd OpenSidecar
+
+<span># Mac, for the identity capture only</span>
+xcode-select --install
+git clone https://github.com/opensidecar/OpenSidecar.git
+cd OpenSidecar</pre>
+    <p>Only <code>tools/macos-lab/</code> is needed on the Mac. <code>external/libsodium</code> is vendored, so the Windows build needs no network access.</p>
+
+    <h2 id="offline">1 · Offline kit, no compiler</h2>
+    <ol class="steps">
+      <li><h3>Verify and extract</h3><p>Compare <code>Windows-x64.zip</code> with the published SHA-256, then extract <em>all</em> files to a short path such as <code>C:\OSC</code>. Do not run inside the ZIP.</p>
+<pre class="cmd">Get-FileHash .\Windows-x64.zip -Algorithm SHA256</pre></li>
+      <li><h3>Run <code>Check.cmd</code></h3><p>Expect the final line <b>PASS 45 local checks</b>: 23 core checks and 22 extended checks. A failed stage names itself and stops the script.</p></li>
+      <li><h3>Optional: <code>Video.cmd</code></h3><p>Encodes a 640 × 360, 30 fps pattern, decodes 60 frames and requires at least two distinct fingerprints. Needs Direct3D 11 and Media Foundation.</p></li>
+    </ol>
+    <p class="note">The kit is unsigned and cannot start a live display. It captures nothing, installs no driver and registers no task.</p>
+
+    <h2 id="windows">2 · Build from source on Windows</h2>
+    <ol class="steps">
+      <li><h3>Bootstrap</h3><p>Creates <code>.venv-native-identity</code>, installs <code>cryptography</code>, builds both probe outputs and runs the native and Python suites. Success ends with <b>Bootstrap complete</b>.</p>
+<pre class="cmd">.\scripts\bootstrap.ps1</pre></li>
+      <li><h3>Two native checks</h3><p>Both must exit <code>0</code> before any hardware step.</p>
+<pre class="cmd">.\build\x64\Release\OpenSidecarNativeProbe.exe --rdlink-verify-wifi-selftest
+.\build\x64\Release\OpenSidecarNativeProbe.exe --validate-nwpath-stream-profile .\profiles\nwpath-stream-profile-control.json</pre></li>
+      <li><h3>Optional components</h3>
+<pre class="cmd"><span># control panel</span>
+.\scripts\build-sidecar-ui.ps1
+.\build\x64\Release\OpenSidecarUi.exe
+
+<span># display driver package</span>
+.\scripts\build.ps1 -Configuration Release</pre></li>
+    </ol>
+    <p>Optional offline checks: <code>pwsh -File .\scripts\test-sidecar-connection.ps1</code> and <code>OpenSidecarUi.exe --self-test</code>.</p>
+
+    <h2 id="mac">3 · Make the identity clone on macOS</h2>
+    <div class="callout tinted">
+      <h3>The clone is an identity, not a Mac</h3>
+      <p>The iPad only opens Sidecar for a host identity it already trusts. The clone exports the Rapport identity your Mac already uses with that iPad and imports it on Windows, bound to your Windows user with DPAPI. It is not a virtual machine and it cannot create a new trust relationship.</p>
+    </div>
+    <figure class="diagram"><img src="assets/clone-path.svg" alt="From the Rapport identity on the Mac, through a transfer bundle and a DPAPI import, to the runner and the iPad admitting the display"><figcaption>The one-time clone: export on the Mac, import under DPAPI on Windows, then prove the trust at session time.</figcaption></figure>
+    <ol class="steps">
+      <li><h3>Prepare the Mac</h3><p>macOS 14+, signed into iCloud, login keychain unlocked. Add <b>Terminal</b> to <em>System Settings › Privacy &amp; Security › Full Disk Access</em>.</p>
+<pre class="cmd">xcode-select --install
+python3 -m pip install --user pyobjc-framework-Cocoa   # optional, more reliable</pre></li>
+      <li><h3>Run the capture</h3><p>Double-click <code>Capture-OpenSidecar-Identity.command</code> in <code>tools/macos-lab/</code>, or run:</p>
+<pre class="cmd">./tools/macos-lab/capture-mac-identity.sh</pre>
+<p>Expected: <code>PASS identity JSON is well formed</code>, <code>PASS Ed25519 public key matches the private seed</code>, <code>PASS local IRK: present</code>, then <code>== Building the transfer folder</code>.</p></li>
+      <li><h3>Read the output</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>File</th><th>Meaning</th><th>Secret</th></tr></thead>
+          <tbody>
+            <tr><td><code>mac-identity-&lt;stamp&gt;.json</code></td><td>Rapport identity: UUID, Ed25519 seed/public key, optional IRK</td><td>Yes</td></tr>
+            <tr><td><code>host-profile-&lt;stamp&gt;.json</code></td><td><code>rpMac</code> / <code>rpFl</code> policy from <code>_companion-link._tcp</code></td><td>No</td></tr>
+            <tr><td><code>companion-link-&lt;stamp&gt;.txt</code></td><td>Raw Bonjour capture with local hostnames</td><td>Private</td></tr>
+            <tr><td><code>Transfer-&lt;stamp&gt;/</code></td><td>The two files Windows needs, plus <code>README.txt</code> and <code>SHA256SUMS.txt</code></td><td>Mixed</td></tr>
+            <tr><td><code>OpenSidecar-Transfer-&lt;stamp&gt;.zip</code></td><td>Password-protected archive of the transfer folder</td><td>Mixed</td></tr>
+          </tbody>
+        </table></div>
+      </li>
+      <li><h3>Validate and move it</h3><p>The same validator runs on either platform and prints no key value, identifier or hostname.</p>
+<pre class="cmd">python3 tools/macos-lab/verify_identity_capture.py \
+    --identity mac-identity-&lt;stamp&gt;.json \
+    --profile  host-profile-&lt;stamp&gt;.json
+
+scp ~/Desktop/OpenSidecar-Captures/OpenSidecar-Transfer-&lt;stamp&gt;.zip you@windows:Downloads/</pre>
+<p>Allowed channels: a local USB drive, a direct SCP you run, or the encrypted archive with the password sent separately. Never chat, email, a public paste, a shared cloud folder or a screenshot.</p></li>
+    </ol>
+
+    <h2 id="import">4 · Import on Windows</h2>
+    <p>Connect the iPad through the normal Apple <code>usbccgp</code> composite driver, unlocked, with iTunes and the Apple Devices app closed.</p>
+<pre class="cmd">.\scripts\refresh-native-credential-target.ps1
+.\scripts\import-mac-identity.ps1 -TransferBundle .\OpenSidecar-Transfer-&lt;stamp&gt;.zip</pre>
+    <p>Expected status: <code>{"status": "import_prepared", ...}</code>. The import extracts, verifies <code>SHA256SUMS.txt</code>, checks the keys and re-encrypts with your DPAPI under <code>.phase-a-private/</code>:</p>
+<pre class="cmd">pairing-export/identity-rapport-self-clone.dpapi
+windows-import/host-irk-clone.dpapi      (when the Mac supplied an IRK)
+windows-import/host-profile.json         (when a profile was captured)
+windows-import/target.json</pre>
+    <p>The Companion host advertisement runs only when both <code>host-profile.json</code> and <code>host-irk-clone.dpapi</code> exist. Without them the runner skips it and Pair-Verify still proceeds.</p>
+
+    <h2 id="profile">5 · Display-init profile</h2>
+    <p><code>Dinit</code> carries an AVC offer built from your Mac's media blob and endpoint information, so the profile is not shipped. Without it the run stops after the Display accept with <code>init_sent=false</code> and no video starts.</p>
+    <p>Enable Remote Login on the Mac, then from Windows:</p>
+<pre class="cmd">$env:OPENSIDECAR_MAC_SSH_TARGET = 'you@your-mac'
+$env:OPENSIDECAR_MAC_SSH_KEY    = "$env:USERPROFILE\.ssh\id_ed25519"
+.\scripts\capture-sidecar-relay-bytes.ps1</pre>
+    <p>When it prints <b>CAPTURE READY</b>, start Sidecar once on the Mac and pick the iPad. The observer detaches by itself. Then:</p>
+<pre class="cmd">python .\tools\macos-lab\make_display_init_profile.py
+Copy-Item .\run-logs\display-init-profile.json .\profiles\display-init-profile.json
+.\build\x64\Release\OpenSidecarNativeProbe.exe --validate-sidecar-display-init-profile .\profiles\display-init-profile.json</pre>
+    <p>You can also capture the same observer log on the Mac under <code>lldb</code> and pass the file to the generator.</p>
+
+    <h2 id="driver">6 · USB diagnostic driver</h2>
+    <p>Once, from the repository root. The bind imports a freshly generated test certificate for the duration, snapshots the previous state and applies the INF.</p>
+<pre class="cmd">.\scripts\build-usb-diagnostic.ps1      # normal PowerShell
+.\scripts\usb-diagnostic-bind.ps1       # Administrator</pre>
+    <p>If Windows requests a restart, restart and reconnect the iPad. Then check:</p>
+<pre class="cmd">.\scripts\usb-diagnostic-bind.ps1 -CheckOnly
+.\scripts\check-pairverify-usb-readiness.ps1</pre>
+    <p><b>Always restore the Apple stack when you finish:</b> <code>.\scripts\usb-diagnostic-bind.ps1 -Restore</code> from an Administrator PowerShell.</p>
+
+    <h2 id="run">7 · Live session</h2>
+<pre class="cmd">.\scripts\register-first-frame-probe-task.ps1      # Administrator, once
+.\scripts\start-first-frame-probe-task.ps1 -TimeoutSeconds 300</pre>
+    <p>The elevated runner selects configuration 5, starts NCM4, runs the lockdown pre-trigger, authenticates Companion and RDLink, sends the Display request and waits for the session. It retries after a replug and always releases the USB pipes in its <code>finally</code> block. Do not start a second probe while a session is active.</p>
+    <figure class="diagram"><img src="assets/session-sequence.svg" alt="Message sequence from SET_MODE through NCM4, authentication, display admission, AVC negotiation, video and input"><figcaption>The session in order: discovery, authentication, admission, negotiation, then media and input.</figcaption></figure>
+
+    <h2 id="gates">8 · Read the gates</h2>
+    <p>Open <code>artifacts\usb-debug\first-frame-current-usb.log</code>. Report the highest gate you can prove, not the one you hope for.</p>
+    <figure class="diagram"><img src="assets/gates-sequence.svg" alt="Six evidence gates from USB transport to input return, each with its mechanism and its proving signal"><figcaption>Six gates, one checklist. Transport is not admission, admission is not a picture, a picture is not input.</figcaption></figure>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Gate</th><th>Field</th><th>Does not prove</th></tr></thead>
+      <tbody>
+        <tr><td>Host advertisement</td><td><code>post_auth_companion_host_adv</code>, <code>txt_keys</code> 6 or 8</td><td>admission</td></tr>
+        <tr><td>Authentication</td><td><code>"rdlink_tcp":"connected"</code>, <code>"rdlink_pairverify":"verified"</code></td><td>the display</td></tr>
+        <tr><td>Admission</td><td><code>matching_relay_packets &gt; 0</code>, <code>display_accept_correlated: true</code></td><td>video</td></tr>
+        <tr><td>Negotiation</td><td><code>avc_answer_correlated: true</code>, <code>rdlink_display_start</code></td><td>frames</td></tr>
+        <tr><td>Video</td><td><code>aus</code>/<code>frames</code> rising <em>and</em> the desktop visible</td><td>input</td></tr>
+        <tr><td>Input</td><td><code>hidrelay_input</code> counters after typing or touching</td><td>gestures</td></tr>
+        <tr><td>Reconnect</td><td><code>USB_RESUME=waiting</code> → <code>ncm_ready</code>, fresh link</td><td>a resumed session</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="trouble">Troubleshooting</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Symptom</th><th>First thing to check</th></tr></thead>
+      <tbody>
+        <tr><td><code>python3: command not found</code></td><td><code>xcode-select --install</code>, then rerun the capture</td></tr>
+        <tr><td>Mac keychain or export failure</td><td>Full Disk Access for Terminal, unlocked keychain, <code>pyobjc-framework-Cocoa</code></td></tr>
+        <tr><td><code>USB target not measured</code></td><td>Refresh the target with the iPad on the Apple driver</td></tr>
+        <tr><td><code>output files already exist</code></td><td>The import never overwrites; remove <code>.phase-a-private</code> to re-import</td></tr>
+        <tr><td>No <code>SET_MODE</code> / config 5</td><td>Driver bound, iPad not on a hub; run <code>-CheckOnly</code></td></tr>
+        <tr><td>Authentication fails</td><td>Re-import: the DPAPI blob is bound to this user and machine</td></tr>
+        <tr><td>Display accept, no AVC answer</td><td>Regenerate the display-init profile from your own Mac</td></tr>
+        <tr><td>Video, frozen picture</td><td>Presentation (<code>vdisp</code>) and RDLink liveness</td></tr>
+        <tr><td>Input missing</td><td><code>input-kind.txt</code>, the iPad finger icon, <code>hidrelay_input</code></td></tr>
+      </tbody>
+    </table></div>
+    <p>Full matrices: <code>docs/reproduce.md</code>, <code>docs/troubleshooting.md</code> and <code>docs/macos-identity-capture.md</code> in the source archive.</p>
+
+    <h2 id="cleanup">Clean up</h2>
+<pre class="cmd">'stop' | Set-Content .\artifacts\usb-debug\session-stop.txt
+.\scripts\usb-diagnostic-bind.ps1 -Restore        # Administrator
+Remove-Item .\.phase-a-private -Recurse -Force    # only if this machine is done</pre>
+    <p>On the Mac, delete <code>~/Desktop/OpenSidecar-Captures</code> once the import has succeeded. Confirm the Apple composite device returns after a replug.</p>
+
+    <h2>What it does not do</h2>
+    <ul class="plain">
+      <li>No independent trust path: a brand-new iPad with no prior Sidecar relationship is not supported by the clone path.</li>
+      <li>No multi-device matrix: one iPad, one Windows machine, one USB controller.</li>
+      <li>No 60 fps or production-quality claim, and no signing claim for the test driver.</li>
+      <li>No Apple code, binary, SDK or key is included or required from a third party.</li>
+    </ul>
+
+    <div class="docfoot">
+      <a class="pill" href="assets/OpenSidecar-Research.pdf">Research PDF <span>↗</span></a>
+      <a class="textlink" href="index.html#downloads">Download the archives</a>
+      <a class="textlink" href="https://github.com/opensidecar/OpenSidecar/blob/main/docs/reproduce.md">docs/reproduce.md ↗</a>
+    </div>
+  </article>
+</section>
+</main>
+
+<footer><div class="wrap"><img src="assets/icon-white.svg" alt="" width="50" height="36"><div class="footmeta"><p>Independent research project. OpenSidecar is unaffiliated with Apple.</p>
+<div class="footerlinks"><nav class="social" aria-label="OpenSidecar links">
+<a href="mailto:opensidecar98@gmail.com" title="opensidecar98@gmail.com" aria-label="Email opensidecar98@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+</nav></div></div><a href="index.html">Home</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,2 @@
+b75380d04f904510501143baae165d695aefe6a81b58de9db98e25eb6e3176a6  OpenSidecar-Source.zip
+69f6b37b2fba59287587ff022b59b0f679dee58bee44dbd90825fb9f474e4db5  Windows-x64.zip

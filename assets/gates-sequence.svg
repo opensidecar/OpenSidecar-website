@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" role="img" aria-labelledby="gatesTitle gatesDesc">
+<title id="gatesTitle">Six evidence gates</title>
+<desc id="gatesDesc">Transport, authenticated link, display admission, media negotiation, video playback and input return, each with its mechanism and its proving signal.</desc>
+<defs>
+  <marker id="seq" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M 0 1 L 10 6 L 0 11 z" fill="#cfe0e0"/>
+  </marker>
+</defs>
+<rect width="1000" height="680" fill="#ffffff"/>
+<rect x="0" y="0" width="1000" height="100" rx="16" fill="#f7fbfb"/>
+<rect x="24" y="18" width="64" height="64" rx="14" fill="#084653"/>
+<text x="56" y="59" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="27" font-weight="800" fill="#ffffff">1</text>
+<text x="118" y="59" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700" fill="#084653">USB transport</text>
+<text x="470" y="59" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="18" fill="#436268">Configuration 5 and NCM4</text>
+<text x="760" y="59" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#084653">IPv6 discovery traffic</text>
+<line x1="56" y1="82" x2="56" y2="112" stroke="#cfe0e0" stroke-width="3" marker-end="url(#seq)"/>
+<rect x="0" y="116" width="1000" height="100" rx="16" fill="#f7fbfb"/>
+<rect x="24" y="134" width="64" height="64" rx="14" fill="#084653"/>
+<text x="56" y="175" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="27" font-weight="800" fill="#ffffff">2</text>
+<text x="118" y="175" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700" fill="#084653">Authenticated link</text>
+<text x="470" y="175" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="18" fill="#436268">Companion and RDLink</text>
+<text x="760" y="175" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#084653">Pair-Verify completes</text>
+<line x1="56" y1="198" x2="56" y2="228" stroke="#cfe0e0" stroke-width="3" marker-end="url(#seq)"/>
+<rect x="0" y="232" width="1000" height="100" rx="16" fill="#f7fbfb"/>
+<rect x="24" y="250" width="64" height="64" rx="14" fill="#126273"/>
+<text x="56" y="291" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="27" font-weight="800" fill="#ffffff">3</text>
+<text x="118" y="291" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700" fill="#084653">Display admission</text>
+<text x="470" y="291" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="18" fill="#436268">Relay open and display request</text>
+<text x="760" y="291" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#126273">Correlated type-2 reply</text>
+<line x1="56" y1="314" x2="56" y2="344" stroke="#cfe0e0" stroke-width="3" marker-end="url(#seq)"/>
+<rect x="0" y="348" width="1000" height="100" rx="16" fill="#f7fbfb"/>
+<rect x="24" y="366" width="64" height="64" rx="14" fill="#126273"/>
+<text x="56" y="407" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="27" font-weight="800" fill="#ffffff">4</text>
+<text x="118" y="407" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700" fill="#084653">Media negotiation</text>
+<text x="470" y="407" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="18" fill="#436268">Dinit and AVC offer</text>
+<text x="760" y="407" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#126273">AVC answer received</text>
+<line x1="56" y1="430" x2="56" y2="460" stroke="#cfe0e0" stroke-width="3" marker-end="url(#seq)"/>
+<rect x="0" y="464" width="1000" height="100" rx="16" fill="#f7fbfb"/>
+<rect x="24" y="482" width="64" height="64" rx="14" fill="#ff6c4b"/>
+<text x="56" y="523" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="27" font-weight="800" fill="#ffffff">5</text>
+<text x="118" y="523" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700" fill="#084653">Video playback</text>
+<text x="470" y="523" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="18" fill="#436268">H.264 over protected RTP</text>
+<text x="760" y="523" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#ff6c4b">Desktop visible on iPad</text>
+<line x1="56" y1="546" x2="56" y2="576" stroke="#cfe0e0" stroke-width="3" marker-end="url(#seq)"/>
+<rect x="0" y="580" width="1000" height="100" rx="16" fill="#f7fbfb"/>
+<rect x="24" y="598" width="64" height="64" rx="14" fill="#f08434"/>
+<text x="56" y="639" text-anchor="middle" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="27" font-weight="800" fill="#ffffff">6</text>
+<text x="118" y="639" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="700" fill="#084653">Input return</text>
+<text x="470" y="639" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="18" fill="#436268">HIDRelay reports</text>
+<text x="760" y="639" font-family="Segoe UI, Lato, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#f08434">Input reaches Windows</text>
+</svg>
